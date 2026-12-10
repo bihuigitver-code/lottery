@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LottoVerify — Lottery Ticket Search & Management System
 
-## Getting Started
+A full-stack Lottery Ticket Search & Management System built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS**, **Prisma ORM**, and **Neon Tech PostgreSQL**.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Public Ticket Search (`/`)**: Search by Ticket Number or Mobile Number with instant input validation and live draw schedule preview.
+- **User Lottery Dashboard (`/dashboard`)**:
+  - **Winner State**: Confetti celebration animation, winning prize display, verified winner badge.
+  - **Not a Winner State**: Clean finalized draw card (`Better Luck Next Time`).
+  - **Result Pending State**: Clear pending state whenever results are not yet assigned or published.
+  - **No Ticket Found**: Clean empty state when no database record matches.
+  - Strictly enforces that winners are only displayed when explicitly assigned by an admin AND published.
+- **Secure Admin Portal (`/admin`)**:
+  - Protected by signed HTTP-only JWT cookies (`jose` + `src/proxy.ts`) and bcrypt password hashing.
+  - **Dashboard Overview**: Live KPI cards + Collections vs. Prize Money bar chart + Result Distribution donut chart.
+  - **Winner Management**: Search ticket, assign lottery number, mark Winner / Not Winner, set prize amount, publish results, or revoke assignment with full `AuditLog` tracking.
+  - **Ticket Management**: Create, assign, edit, filter, and delete tickets.
+  - **User Management**: Add, edit, delete, search by name/mobile/ticket, and inspect complete user profiles.
+  - **Lottery Draw Management**: Create draws, manage Active/Completed status, and publish or hide results.
+  - **Audit Logs**: Full history of admin actions with previous and updated snapshots.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup with Neon PostgreSQL
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `.env.example` to `.env` (already created for local setup) and paste your Neon Tech PostgreSQL connection strings:
+   ```env
+   DATABASE_URL="postgresql://USER:PASSWORD@ep-...-pooler.region.aws.neon.tech/neondb?sslmode=require"
+   DIRECT_URL="postgresql://USER:PASSWORD@ep-...region.aws.neon.tech/neondb?sslmode=require"
+   AUTH_SECRET="your-random-32-char-secret"
+   ADMIN_EMAIL="admin@lottoverify.com"
+   ADMIN_PASSWORD="Admin@123456"
+   ```
+2. Push the Prisma schema to Neon:
+   ```bash
+   npx prisma db push
+   ```
+3. Seed sample users, draws, tickets, winners, and the default admin account:
+   ```bash
+   npx prisma db seed
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Sample Seeded Records
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Admin Login (`/admin/login`)**: `admin@lottoverify.com` / `Admin@123456`
+- **Winner Ticket**: `LV-2026-1001` (or mobile `9876543210` which also owns a Pending ticket)
+- **Not a Winner Ticket**: `LV-2026-1002`
+- **Result Pending Ticket**: `LV-2026-3001` or `LV-2026-3002`
