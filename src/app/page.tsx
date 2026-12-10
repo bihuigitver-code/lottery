@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Award, Lock, SearchCheck, ShieldCheck, Sparkles } from "lucide-react";
@@ -6,12 +7,19 @@ import { TicketSearchBox } from "@/components/TicketSearchBox";
 import { PublicDrawsShowcase } from "@/components/PublicDrawsShowcase";
 import { isSiteEnabled } from "@/lib/site-status";
 
-export default async function HomePage() {
+async function SiteStatusGate() {
   if (!(await isSiteEnabled())) {
     notFound();
   }
+  return null;
+}
+
+export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
+      <Suspense fallback={null}>
+        <SiteStatusGate />
+      </Suspense>
       <Navbar activePath="/" />
 
 
