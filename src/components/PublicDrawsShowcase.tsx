@@ -116,7 +116,7 @@ export function PublicDrawsShowcase() {
       ))}
 
       <PaymentGateway
-        amount={selectedDraw?.ticketPrice || 450}
+        amount={450}
         processName={selectedDraw?.lotteryName || ""}
         isOpen={Boolean(selectedDraw)}
         onClose={() => setSelectedDraw(null)}

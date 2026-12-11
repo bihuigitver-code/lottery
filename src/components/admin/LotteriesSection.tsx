@@ -342,7 +342,7 @@ export function LotteriesSection({
                   required
                   value={lotteryName}
                   onChange={(e) => setLotteryName(e.target.value)}
-                  placeholder="e.g. Grand Monsoon Bumper 2026"
+                  placeholder="e.g. Grand Monsoon Bumper 2027"
                   className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
                 />
               </div>

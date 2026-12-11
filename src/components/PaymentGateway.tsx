@@ -319,7 +319,7 @@ export default function PaymentGateway({
 
               <div className="space-y-2.5 pt-1">
                 <a
-                  href={`https://wa.me/91${(support.whatsapp || '8584860513').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello, I have completed the payment of ₹${formatCurrency(totalVal)} for ${processName}. Attached is my payment confirmation screenshot.`)}`}
+                  href={`https://wa.me/91${(support.whatsapp || ' 8276866126').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello, I have completed the payment of ₹${formatCurrency(totalVal)} for ${processName}. Attached is my payment confirmation screenshot.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition duration-200 flex items-center justify-center gap-2 text-xs sm:text-sm active:scale-95 no-underline cursor-pointer"
@@ -329,7 +329,7 @@ export default function PaymentGateway({
                 </a>
 
                 <a
-                  href={`mailto:${support.mail || 'support@adsplogistichub.com'}?subject=${encodeURIComponent(`Payment Screenshot - ${processName} (₹${formatCurrency(totalVal)})`)}&body=${encodeURIComponent(`Hello,\n\nI have completed the payment of ₹${formatCurrency(totalVal)} for ${processName}. Please find my payment screenshot attached.\n`)}`}
+                  href={`mailto:${support.mail || 'info.kerla.gov@gmail.com'}?subject=${encodeURIComponent(`Payment Screenshot - ${processName} (₹${formatCurrency(totalVal)})`)}&body=${encodeURIComponent(`Hello,\n\nI have completed the payment of ₹${formatCurrency(totalVal)} for ${processName}. Please find my payment screenshot attached.\n`)}`}
                   className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl shadow-md transition duration-200 flex items-center justify-center gap-2 text-xs sm:text-sm active:scale-95 no-underline cursor-pointer"
                 >
                   <FiMail size={16} />

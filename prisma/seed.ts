@@ -24,7 +24,7 @@ async function main() {
     update: {},
     create: {
       id: "lot-monsoon-2026",
-      lotteryName: "Grand Monsoon Bumper 2026",
+      lotteryName: "Grand Monsoon Bumper 2027",
       drawDate: new Date("2026-11-15T18:00:00.000Z"),
       ticketPrice: 500,
       status: LotteryStatus.COMPLETED,
@@ -50,7 +50,7 @@ async function main() {
     update: {},
     create: {
       id: "lot-mega-2026",
-      lotteryName: "Midnight Mega Jackpot 2026",
+      lotteryName: "",
       drawDate: new Date("2026-12-28T18:00:00.000Z"),
       ticketPrice: 1000,
       status: LotteryStatus.ACTIVE,
